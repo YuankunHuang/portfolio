@@ -10,7 +10,7 @@ export const site = {
   description:
     "Unity/C# engineer with 5+ years shipping game systems in production, including Mythic Heroes (10M+ downloads). Going deeper in C++20 on real-time engine and platform systems, hardware-aware performance engineering, and reproducible verification.",
   url: "https://yuankunhuang.com",
-  ogImage: "/social-image.png",
+  ogImage: "/og-card-2026-12.png",
   resumeHref: "/YuankunHuang-Resume.pdf",
   resumeDownloadName: "YuankunHuang-Resume.pdf",
 };
