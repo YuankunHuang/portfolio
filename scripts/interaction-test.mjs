@@ -1,4 +1,5 @@
 // Dev-only interaction smoke test (not part of the site build).
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 
 const BASE = "http://localhost:4321";
@@ -8,6 +9,13 @@ const results = [];
 const check = (name, ok) => results.push(`${ok ? "PASS" : "FAIL"} ${name}`);
 
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
+
+// Both download links must return the PDF shipped with this build.
+const resume = readFileSync("public/YuankunHuang-Resume.pdf");
+for (const selector of [".site-nav__link--resume", "#contact a[download]"]) {
+  const [file] = await Promise.all([page.waitForEvent("download"), page.click(selector)]);
+  check(`resume matches at ${selector}`, readFileSync(await file.path()).equals(resume));
+}
 
 // Theme toggle persists and flips data-theme
 const before = await page.evaluate(() => document.documentElement.dataset.theme);
@@ -30,10 +38,13 @@ check(
 
 // WebGL dialog opens an iframe (lives on the /work/ index)
 await page.goto(BASE + "/work/", { waitUntil: "networkidle" });
-await page.click('button[data-demo-type="webgl"]');
-await page.waitForTimeout(300);
-check("webgl dialog opens iframe", await page.isVisible("#demo-dialog iframe"));
-await page.keyboard.press("Escape");
+const webgl = page.locator('button[data-demo-type="webgl"]').first();
+if (await webgl.count()) {
+  await webgl.click();
+  await page.waitForTimeout(300);
+  check("webgl dialog opens iframe", await page.isVisible("#demo-dialog iframe"));
+  await page.keyboard.press("Escape");
+}
 
 // Case-study lightbox
 await page.goto(BASE + "/work/trait/", { waitUntil: "networkidle" });

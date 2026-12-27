@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { site } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
 
 const posts = (await getCollection("writing", (e) => !e.data.draft)).sort(
@@ -12,7 +13,7 @@ const fmt = (d: Date) =>
 
 <Layout
   title="Writing — Yuankun Huang"
-  description="Notes on Unity client engineering, native interop, and real-time systems."
+  description={site.writingDescription}
 >
   <section class="section writing-index" aria-label="Writing">
     <div class="container">

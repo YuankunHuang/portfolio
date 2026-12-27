@@ -7,7 +7,7 @@ import { glob } from "astro/loaders";
  *
  * Two tiers share the collection:
  *   - Full case studies: `featured: true`, carry context/decision/outcome
- *     and a cover image, get a /work/<slug>/ page, and appear in the home
+ *     and a cover image or metric, get a /work/<slug>/ page, and appear in the home
  *     page Selected Work index.
  *   - Light entries: `featured: false`, only need title/year/summary/stack,
  *     and appear only on the /work/ index page.
@@ -32,6 +32,7 @@ const work = defineCollection({
       context: z.string().optional(),
       decision: z.string().optional(),
       outcome: z.string().optional(),
+      highlight: z.object({ value: z.string(), label: z.string() }).optional(),
       cover: z
         .object({
           src: image(),

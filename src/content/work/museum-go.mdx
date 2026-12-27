@@ -1,0 +1,34 @@
+---
+title: "Museum Go"
+order: 0
+featured: true
+year: "2026"
+period: "2026 – Present"
+role: "Software Engineer, Game Client Systems"
+team: "IGG Canada"
+stack: ["C#", "Unity", "C++ engine-level debugging", "Cursor"]
+summary: "I lead development of the live-event framework for Museum Go, a mobile strategy game at IGG Canada. Engineers can add events without changing the central hub."
+context: "I lead development of the live-event framework for Museum Go, a mobile strategy game. Several engineers work on different events at once. Each event needs to load its data and appear in the hub on schedule. I wanted engineers to be able to add one without touching the code that runs every other event."
+decision: "I redesigned the C# framework in Unity so the hub discovers new events through their registration data. I also unified registration and warm-up logic for four guild events."
+outcome: "Seven engineers have used the framework to build 30+ event types. I built 13 of them."
+highlight:
+  value: "7,693"
+  label: "trajectories in 1.1 MB"
+links:
+  - label: "Google Play"
+    url: "https://play.google.com/store/apps/details?id=com.topmuseum.android"
+---
+
+## When two rewards arrive in the same second
+
+I wrote 78 automated tests across 12 event types. One caught a case where a player earned two rewards in the same second but received only one. That test prompted our team to update the client-server protocol.
+
+## Replaying ball trajectories on a phone
+
+For a ball game within Museum Go, the server selects the outcome. I simulated five million launches offline and packed 7,693 trajectories into 1.1 MB. The phone can replay a matching path without running the physics simulation. I built a renderer that draws up to 512 balls together with their motion trails in a single draw call.
+
+The balls, floating scores and prize wheel all appeared in the editor but vanished on mobile. I followed the rendering path into Unity’s native C++ source and found the culling check that used the mesh bounds. I corrected the bounds in the game client and verified all three renderers on a phone.
+
+## AI-assisted development and code review
+
+I turned 10+ recurring design issues into architecture rules for Cursor agents. I then refactored a guild event so engineers could see how the rules applied to a complete feature. I also wrote the team’s UI layering standard, built a Unity editor tool to flag violations and mentored new client engineers.

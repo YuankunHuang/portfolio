@@ -1,16 +1,17 @@
 ---
 import { hero, now } from "../data/site";
+const [role, focus] = hero.headline.split(", ");
 ---
 
 <section class="hero" id="home" aria-label="Introduction">
   <div class="container hero__inner">
     <div class="hero__content">
       <p class="hero__name">{hero.name}</p>
-      <h1 class="hero__headline">{hero.headline}</h1>
+      <h1 class="hero__headline">{role}, <span>{focus}</span></h1>
       <p class="hero__subline">{hero.subline}</p>
       <p class="hero__intro prose">{hero.intro}</p>
-      <ul class="hero__stats" aria-label="Key facts">
-        {hero.stats.map((stat) => <li class="hero__stat">{stat}</li>)}
+      <ul class="hero__stats" aria-label="Programming languages">
+        {hero.languages.map((language) => <li class="hero__stat">{language}</li>)}
       </ul>
       <a href={hero.cta.href} class="hero__cta">{hero.cta.label}</a>
     </div>
@@ -63,9 +64,14 @@ import { hero, now } from "../data/site";
   }
 
   .hero__headline {
-    font-size: var(--text-3xl);
+    font-size: clamp(1.9rem, 3.08vw, 2.46rem);
     letter-spacing: -0.015em;
     max-width: 18em;
+  }
+
+  .hero__headline span {
+    display: block;
+    color: var(--accent);
   }
 
   .hero__subline {

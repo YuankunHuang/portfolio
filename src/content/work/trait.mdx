@@ -1,16 +1,16 @@
 ---
 title: "TrAIT"
-order: 3
+order: 2
 featured: true
 year: "2024"
-period: "2024 — 2025"
-role: "Software Engineer (Contract)"
-team: "Sole engineer, with a product owner and a UX designer"
+period: "Jan 2024 – Jan 2025"
+role: "Software Engineer, The HIVE, Faculty of Medicine"
+team: "University of British Columbia · Sole engineer with a product owner and a UX designer"
 stack: ["Unity", "C#", "Ultraleap", "Session telemetry"]
-summary: "Sole engineer on the Unity and Ultraleap rebuild of TrAIT, a gamified stroke-rehabilitation task whose earlier Kinect version was validated in a peer-reviewed trial."
-context: "TrAIT turns upper-limb stroke rehabilitation into a game, because conventional therapy sessions produce few therapeutic reaches and motor relearning needs many more. The original version ran on a Microsoft Kinect and was evaluated in a published trial (Neurorehabilitation and Neural Repair, 2024). As the sole engineer, I rebuilt it from the ground up in Unity with Ultraleap hand tracking, replacing an early prototype; it is the software the research team updated for its follow-up work."
-decision: "I structured the app as a small service architecture (a game manager with eleven core services and seventeen scene controllers) so calibration, gameplay, telemetry and export could change independently. The tracked wrist drives an on-screen cursor and selection works by dwell rather than gestures; a multi-stage calibration maps each patient's reachable workspace to the full screen, with protection against bad captures and a redo path. Progression runs over ten streak-based levels, with a daily session cap rebuilt from on-device logs so a restart cannot bypass it. Sessions write per-frame research telemetry that the lab receives as a zipped email export, and editor tooling turns configuration schemas into generated accessors, so the team's designer tuned all ten levels without code changes."
-outcome: "A working rebuild delivered end to end as the only engineer, from calibration to research data export. The trial results belong to the earlier Kinect version, not to this build."
+summary: "As the project’s sole engineer, I rebuilt UBC’s stroke rehabilitation game around Ultraleap hand tracking."
+context: "TrAIT turns repeated reaching exercises into a catch-and-throw game for people recovering from a stroke. A clinical trial published in 2024 evaluated the original Kinect version. I was the sole engineer on the rebuild at the University of British Columbia, where I developed a new version in Unity with Ultraleap hand tracking."
+decision: "I mapped each player’s range of motion to the full screen so players with limited reach could still get to every target. The cursor follows the wrist. To select a target, players hold their hand still over it. If tracking misses a movement during calibration, players can repeat that step."
+outcome: "I built a tool that records hand motion at up to 100 Hz for researchers to analyze after each session. My Unity editor tools let the designer tune all 10 levels without code changes."
 cover:
   src: "../../assets/work/trait/cover.png"
   alt: "TrAIT rehabilitation game — patient-facing gameplay view with hand-tracked reaching targets"
@@ -39,5 +39,13 @@ gallery:
     caption: "Difficulty and task parameters adjustable per patient"
   - src: "../../assets/work/trait/06-analytics-dashboard.png"
     title: "Session Data"
-    caption: "Timestamped reach telemetry, exported to the research team as a zipped email"
+    caption: "Timestamped hand motion data, exported to the research team as a ZIP attachment"
 ---
+
+## Keeping track of daily sessions
+
+Players advance through 10 levels by completing streaks of successful reaches. The game also limits how many sessions a player can complete in a day. I used the session logs on the device to restore that count when the game starts, so restarting the app preserves the daily limit.
+
+## Tools for the research team
+
+I kept calibration, gameplay, recording and export in separate services. Researchers could receive each session’s data by email as a ZIP file. For the designer, I built Unity editor tools that generated the code for reading level settings directly from their definitions.

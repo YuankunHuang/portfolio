@@ -12,6 +12,9 @@ for (const [path, theme] of [
   ["/work/", "light"],
   ["/work/", "dark"],
   ["/writing/", "light"],
+  ["/work/museum-go/", "light"],
+  ["/work/mythic-heroes/", "dark"],
+  ["/work/kodama/", "light"],
   ["/work/trait/", "light"],
   ["/work/rhythm-fruit-shop-cpp/", "dark"],
 ]) {

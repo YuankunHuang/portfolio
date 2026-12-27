@@ -36,6 +36,20 @@ const { num = "02" } = Astro.props;
           </div>
         </div>
 
+        <div class="experience" role="group" aria-label="Experience">
+          {about.experience.map((job) => (
+            <div class="experience__row">
+              <div>
+                <h3>{job.organization}</h3>
+                <p>{job.role}</p>
+              </div>
+              <div class="experience__dates">
+                {job.dates.map((range) => <span>{range}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+
         <div class="prose about-section__prose">
           {
             about.paragraphs.map((para, i) => (
@@ -71,13 +85,23 @@ const { num = "02" } = Astro.props;
               <a href={site.resumeHref} download={site.resumeDownloadName}>PDF ↓</a>
             </dd>
           </div>
-          <div class="facts__row">
-            <dt class="facts__label">Skills</dt>
-            <dd class="facts__value facts__value--mono">{about.skills}</dd>
-          </div>
+          {about.skills.map((skill) => (
+            <div class="facts__row">
+              <dt class="facts__label">{skill.label}</dt>
+              <dd class="facts__value">{skill.value}</dd>
+            </div>
+          ))}
           <div class="facts__row">
             <dt class="facts__label">Education</dt>
-            <dd class="facts__value facts__value--mono">{about.education}</dd>
+            <dd class="facts__value">
+              {about.education.map(({ degree, school, year }) => (
+                <p class="facts__degree">
+                  <strong>{degree}</strong><br />
+                  {school}<br />
+                  <span class="facts__value--mono">{year}</span>
+                </p>
+              ))}
+            </dd>
           </div>
           <div class="facts__row">
             <dt class="facts__label">Eligibility</dt>
@@ -140,6 +164,37 @@ const { num = "02" } = Astro.props;
     text-wrap: pretty;
   }
 
+  .experience {
+    margin-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .experience__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--text-sm);
+  }
+
+  .experience__row h3 {
+    font-size: var(--text-md);
+    margin-bottom: 4px;
+  }
+
+  .experience__dates {
+    display: grid;
+    font: var(--text-2xs)/1.7 var(--font-mono);
+    color: var(--muted);
+  }
+
+  .facts__degree + .facts__degree {
+    margin-top: 12px;
+  }
+
   .about-section__prose {
     margin-top: 20px;
   }
@@ -194,7 +249,7 @@ const { num = "02" } = Astro.props;
     text-decoration: none;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1060px) {
     .about-section__grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -208,6 +263,12 @@ const { num = "02" } = Astro.props;
   }
 
   @media (max-width: 480px) {
+    .facts__row {
+      grid-template-columns: 88px minmax(0, 1fr);
+      column-gap: 8px;
+      overflow-wrap: anywhere;
+    }
+
     .about-section__intro {
       flex-direction: column;
       align-items: flex-start;

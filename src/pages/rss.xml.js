@@ -9,7 +9,7 @@ export async function GET(context) {
 
   return rss({
     title: "Yuankun Huang — Writing",
-    description: "Notes on Unity client engineering, native interop, and real-time systems.",
+    description: site.writingDescription,
     site: context.site ?? site.url,
     items: posts.map((post) => ({
       title: post.data.title,

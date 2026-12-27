@@ -164,10 +164,13 @@ import { navigation, site } from "../data/site";
     }
   }
 
-  /* The resume download stays reachable from About/Contact on tiny screens */
-  @media (max-width: 400px) {
+  @media (max-width: 360px) {
+    .site-nav__links {
+      gap: 7px;
+    }
+
     .site-nav__link--resume {
-      display: none;
+      padding-inline: 5px;
     }
   }
 

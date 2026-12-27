@@ -50,7 +50,7 @@ All projects live in `src/content/work/`, one MDX file each (schema in
 `src/content.config.ts`):
 
 1. **Featured case study**: set `featured: true` and provide `order`, `period`, `role`,
-   `team`, `context`/`decision`/`outcome`, and a cover image. It appears in the home page
+   `team`, `context`/`decision`/`outcome`, and either a cover image or a highlight (value and label). It appears in the home page
    Selected Work index and gets a `/work/<slug>/` page. The MDX body is the optional
    long-form deep dive (code blocks, pull quotes, images).
 2. **Light entry**: only `title`, `year`, `summary`, `stack` (plus optional links/demo).
@@ -91,6 +91,9 @@ committed or pushed.
 ## Content conventions
 
 - The "Status" panel (`now` in `src/data/site.ts`) is updated quarterly.
-- The resume PDF lives at `public/YuankunHuang-Resume.pdf`.
+- Replace `public/YuankunHuang-Resume.pdf` in place. The build adds a content hash to the
+  download links and social card URL so new versions bypass cached copies.
+- After editing the headline, introduction or languages, refresh both share cards with
+  `node --experimental-strip-types scripts/social-card.mjs` using the Playwright installation above.
 - `public/_headers` carries Brotli content-encoding rules for Unity WebGL builds
   (used by Cloudflare/Netlify-style hosts; ignored elsewhere).

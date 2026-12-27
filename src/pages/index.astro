@@ -6,16 +6,17 @@ import SelectedWork from "../components/SelectedWork.astro";
 import RecentWriting from "../components/RecentWriting.astro";
 import About from "../components/About.astro";
 import DemoDialog from "../components/DemoDialog.astro";
-import { site } from "../data/site";
+import { hero, site } from "../data/site";
 
 const hasWriting = (await getCollection("writing", (e) => !e.data.draft)).length > 0;
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Yuankun Huang",
+  name: site.name,
   url: site.url,
-  jobTitle: "Software Engineer — Game Systems & Performance",
+  jobTitle: hero.headline,
+  worksFor: { "@type": "Organization", name: "IGG Canada" },
   description: site.description,
   sameAs: ["https://github.com/YuankunHuang", "https://www.linkedin.com/in/yuankun-huang/"],
   address: {
@@ -24,11 +25,12 @@ const personJsonLd = {
     addressCountry: "CA",
   },
   knowsAbout: [
-    "C#",
-    "C++",
+    ...hero.languages,
     "Unity",
-    "Native Interop",
-    "Deterministic Simulation",
+    ".NET 8",
+    "Full-stack Development",
+    "Real-Time Simulation",
+    "Deterministic Replay",
     "Performance Profiling",
     "Regression Testing",
     "Hand Tracking",

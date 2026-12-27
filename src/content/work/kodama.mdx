@@ -1,16 +1,16 @@
 ---
 title: "Kodama"
-order: 4
+order: 3
 featured: true
 year: "2026"
 period: "2026"
-role: "Solo developer"
-team: "Solo prototype"
+role: "Full-stack developer"
+team: "Independent project"
 stack: [".NET 8", "SignalR", "MessagePack", "Unity 6", "C#"]
-summary: "A server-authoritative multi-agent simulation prototype: 10K+ agents at sub-millisecond server ticks, with structure-of-arrays component storage and a GPU-instanced client."
-context: "Kodama is an end-to-end simulation prototype, not a shipping product: a sandbox for testing patterns at scale. Crowded interactive worlds strain the server loop, the wire format and the client frame budget at once, so I wanted a stack where each constraint could be measured separately."
-decision: "I chose SignalR with binary MessagePack snapshots over a custom WebSocket gateway, trading some payload size for one less bespoke component in the critical path. The server runs at 10 Hz on structure-of-arrays component storage (parallel arrays with sparse sets) and a position-hashed spatial index for constant-time cell lookups, with buffer pooling and no LINQ in simulation code. The client renders the crowd with GPU instancing and interpolates server state. Nearest-resource search is still a linear scan — profiled as a non-bottleneck at 10K agents, and kept visible as acknowledged debt."
-outcome: "10K+ agents with sub-millisecond server ticks, an allocation-free behaviour pass in a profiling measurement, and payloads about 70% smaller than comparable JSON snapshots."
+summary: "I built a full-stack real-time simulation with a .NET 8 server that updates 10,000 agents at 10 Hz and a Unity client that renders the crowd with GPU instancing."
+context: "The server updates the world every 100 milliseconds. Drawing each new position as soon as it arrived would make the entire crowd move in visible steps. I wanted the agents to move smoothly on screen while the server handled their decisions and searches for nearby resources."
+decision: "I built the .NET 8 server to update 10,000 agents at 10 Hz and stream MessagePack snapshots over SignalR. In Unity, I interpolated positions between snapshots and drew the crowd with GPU instancing. On the server, I replaced a linear search for the nearest available resource with a grid index that searches outward from each agent’s cell."
+outcome: "The client renders independently of the server’s update rate. The grid index found the same resources as the linear scan in over 60,000 randomized tests."
 cover:
   src: "../../assets/work/kodama/cover.jpg"
   alt: "Kodama terrarium simulation — a dense crowd of agents moving through a stylized 3D environment"
@@ -21,5 +21,5 @@ links:
 video:
   src: "/projects/kodama/demo-video.mp4"
   poster: "../../assets/work/kodama/cover.jpg"
-  caption: "Kodama running 10K+ agents with GPU-instanced crowd rendering"
+  caption: "Unity renders 10,000 agents moving between server snapshots."
 ---

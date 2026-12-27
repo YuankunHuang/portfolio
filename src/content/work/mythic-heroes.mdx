@@ -3,14 +3,14 @@ title: "Mythic Heroes"
 order: 1
 featured: true
 year: "2020"
-period: "2020 — 2024"
-role: "Unity Developer"
-team: "Team of 40"
+period: "Sep 2020 – Sep 2024"
+role: "Software Engineer, Game Client Systems"
+team: "IGG Canada · 40 people"
 stack: ["Unity", "C#", "Addressables", "ILRuntime", "Protobuf"]
-summary: "Core client engineer on a live-service mobile RPG with 10M+ downloads — co-developed the shared UI framework, primary client owner of Chat, co-owner of Guilds, and ILRuntime hot-update content."
-context: "Mythic Heroes is a live-service mobile RPG at IGG Canada that shipped globally with 10M+ downloads and years of continuous live operations. I joined during early development and stayed through global launch and multiple major feature expansions as a core client engineer."
-decision: "The shared UI framework had to scale to ~600 screens across a team of 40 without becoming a maintenance crisis. I co-developed that framework and personally authored a large share of the screens built on it. I was the primary client owner of Chat (channels, DMs, emoji, moderation) and co-owned the Guilds client, and I shipped monthly content through the project's ILRuntime hot-update pipeline."
-outcome: "150+ of the ~600 screens personally authored on the shared framework, and profiling-driven work for low-end Android (Unity Profiler, Frame Debugger) that kept long lists and leaderboards smooth: off-screen list culling, leaderboard caching and moving sprite atlases to Addressables."
+summary: "I owned the chat client for IGG Canada’s live-service mobile RPG, which generated US$30M+ in revenue within 16 months of launch."
+context: "I joined Mythic Heroes during development at IGG Canada and owned the chat client through global launch and live operations. The mobile RPG generated US$30M+ in revenue within 16 months of launch. As we added features each month, we had to keep hundreds of screens responsive on Android phones."
+decision: "I co-developed the UI framework that supports about 600 screens and built 150+ of them. Using the Unity Profiler and Frame Debugger, I investigated slow scrolling and asset loading. I skipped off-screen list items, cached leaderboard data and moved sprite atlases to Addressables."
+outcome: "Our team cut load times by about 30% and build size by about 20% while sustaining 60 FPS on Snapdragon 660-class devices."
 cover:
   src: "../../assets/work/mythic-heroes/cover.png"
   alt: "Mythic Heroes key art — stylized fantasy heroes assembled for battle"
@@ -32,3 +32,13 @@ gallery:
     title: "Live Events"
     caption: "Client event framework for dynamic content, time-limited activities, reward distribution"
 ---
+
+## Chat and reward messages
+
+I connected 30+ chat controllers to backend services over Protobuf. The client handled channels, direct messages, emoji, moderation and online presence.
+
+Boss rewards posed a different problem. Designers needed to add new messages without waiting for a code change. I designed the message format with backend engineers and built a client template system so designers could add the messages themselves.
+
+## Monthly updates
+
+I co-owned the guild client and built the pet progression system. Across monthly updates, I shipped 25 new screens, an event calendar and a card-flip event through our ILRuntime update pipeline.
