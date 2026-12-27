@@ -43,7 +43,10 @@ const galleryFull = await Promise.all(
             alt={cover.alt}
             widths={[640, 1000, 1600, 2200]}
             sizes="100vw"
-            style={`object-position: ${cover.position}`}
+            style={{
+              objectPosition: cover.position,
+              aspectRatio: cover.fullBanner ? "auto" : undefined,
+            }}
             loading="eager"
             fetchpriority="high"
           />

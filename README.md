@@ -50,14 +50,16 @@ All projects live in `src/content/work/`, one MDX file each (schema in
 `src/content.config.ts`):
 
 1. **Featured case study**: set `featured: true` and provide `order`, `period`, `role`,
-   `team`, `context`/`decision`/`outcome`, and either a cover image or a highlight (value and label). It appears in the home page
+   `team`, `context`/`decision`/`outcome`, and a cover image. It appears in the home page
    Selected Work index and gets a `/work/<slug>/` page. The MDX body is the optional
    long-form deep dive (code blocks, pull quotes, images).
 2. **Light entry**: only `title`, `year`, `summary`, `stack` (plus optional links/demo).
    It appears only on the `/work/` index, grouped by year.
 
 Put cover/gallery images under `src/assets/work/<slug>/` so they go through the optimized
-image pipeline. Put videos and WebGL builds under `public/projects/<slug>/`.
+image pipeline. Use `cover.position` to frame the thumbnail. Set `cover.fullBanner: true`
+to keep the original aspect ratio on the case page when the artwork includes a logo.
+Put videos and WebGL builds under `public/projects/<slug>/`.
 
 ## Publishing a blog post
 

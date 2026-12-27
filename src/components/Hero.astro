@@ -6,8 +6,8 @@ const [role, focus] = hero.headline.split(", ");
 <section class="hero" id="home" aria-label="Introduction">
   <div class="container hero__inner">
     <div class="hero__content">
-      <p class="hero__name">{hero.name}</p>
-      <h1 class="hero__headline">{role}, <span>{focus}</span></h1>
+      <h1 class="hero__name">{hero.name}</h1>
+      <p class="hero__headline">{role}, <span>{focus}</span></p>
       <p class="hero__subline">{hero.subline}</p>
       <p class="hero__intro prose">{hero.intro}</p>
       <ul class="hero__stats" aria-label="Programming languages">
@@ -54,24 +54,26 @@ const [role, focus] = hero.headline.split(", ");
     align-items: start;
   }
 
+  .hero__content {
+    container-type: inline-size;
+  }
+
   .hero__name {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-    margin-bottom: 14px;
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
+    letter-spacing: -0.025em;
+    color: var(--ink);
   }
 
   .hero__headline {
-    font-size: clamp(1.9rem, 3.08vw, 2.46rem);
+    margin-top: 8px;
+    font: 500 clamp(1.0625rem, 5.8cqi, var(--text-xl)) / 1.25 var(--font-serif);
     letter-spacing: -0.015em;
-    max-width: 18em;
+    color: var(--accent);
   }
 
   .hero__headline span {
-    display: block;
-    color: var(--accent);
+    display: inline-block;
+    text-wrap: balance;
   }
 
   .hero__subline {
